@@ -605,8 +605,8 @@ void BrowserSource::Tick()
 	struct obs_video_info ovi;
 	obs_get_video_info(&ovi);
 	/* The canvas frame rate, or a frontend's cap (browser-frame-rate.hpp). */
-	double video_fps = browser_canvas_frame_rate((double)ovi.fps_num / (double)ovi.fps_den,
-						     browser_frame_rate_cap().load());
+	double video_fps =
+		browser_canvas_frame_rate((double)ovi.fps_num / (double)ovi.fps_den, browser_frame_rate_cap().load());
 
 	if (!fps_custom) {
 		if (!!cefBrowser && canvas_fps != video_fps) {
